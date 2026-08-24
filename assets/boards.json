@@ -1,0 +1,6465 @@
+[
+  {
+    "id": "tapa-pawakun-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "pawakun",
+    "sourceUrl": "https://twitter.com/pawakun/status/1382595953014702081",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/g1p0n0zzzx",
+    "numberRequiredMoves": 1,
+    "area": 100,
+    "clueCount": 3,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-tckmn-21x14",
+    "width": 21,
+    "height": 14,
+    "sourceName": "tckmn",
+    "sourceUrl": "https://tck.mn/puzzle/logic/13",
+    "puzzlinkUrl": "https://puzz.link/p?tapa/21/14/j.g2zk3h3maltblhc5kaehc1zhalhblo2talh3kakhaeziadgajpc1j.m3g1g3qaer4g2majh1gadq2q.g3s1n.ha7j3l3g1",
+    "numberRequiredMoves": 133,
+    "area": 294,
+    "clueCount": 38,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      }
+    ]
+  },
+  {
+    "id": "tapa-kiiroipazuru-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "kiiroipazuru",
+    "sourceUrl": "http://kiiroipazuru.blog.fc2.com/blog-entry-461.html",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/a7laev0h9tagt4t0h9va7l0",
+    "numberRequiredMoves": 52,
+    "area": 100,
+    "clueCount": 10,
+    "cells": [
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      }
+    ]
+  },
+  {
+    "id": "tapa-homerestaurant3-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "homerestaurant3",
+    "sourceUrl": "https://twitter.com/homerestaurant3/status/1431989499920142340",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/i5j3salialra9galhalpbnh7ga9ra8iaes4j5i",
+    "numberRequiredMoves": 62,
+    "area": 100,
+    "clueCount": 14,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "7"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-wa1729-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "WA1729",
+    "sourceUrl": "https://twitter.com/WA1729/status/1354659634729136129",
+    "puzzlinkUrl": "https://puzz.link/p?tapa/10/10/mbll6lbqzibni3a9iagzibml9la9m",
+    "numberRequiredMoves": 63,
+    "area": 100,
+    "clueCount": 10,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "6"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-gamespicnic-8x8",
+    "width": 8,
+    "height": 8,
+    "sourceName": "gamespicnic",
+    "sourceUrl": "https://twitter.com/gamespicnic/status/1593627285814276097",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/8/8/o3ha9h41g1haeya8afl3j5l3h",
+    "numberRequiredMoves": 31,
+    "area": 64,
+    "clueCount": 11,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "clue",
+        "label": "2 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-deusovi-8x8",
+    "width": 8,
+    "height": 8,
+    "sourceName": "deusovi",
+    "sourceUrl": "https://twitter.com/deusovi/status/1255560899391295488",
+    "puzzlinkUrl": "https://puzz.link/p?tapa/8/8/g1paggalqafi3h6ia8q5g7padg",
+    "numberRequiredMoves": 34,
+    "area": 64,
+    "clueCount": 10,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "6"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "7"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-after-carnival-8x8",
+    "width": 8,
+    "height": 8,
+    "sourceName": "_after_carnival",
+    "sourceUrl": "https://twitter.com/_after_carnival/status/1145568835749081088",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/8/8/gajp4oajg3h0x5paeh2h3",
+    "numberRequiredMoves": 32,
+    "area": 64,
+    "clueCount": 9,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      }
+    ]
+  },
+  {
+    "id": "tapa-maantourfp-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "maantourfp",
+    "sourceUrl": "https://twitter.com/maantourfp/status/1087950497099796480",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/3gajh4s3ha8hals4a9l4k8qaeg3k3l3n5hadj2h",
+    "numberRequiredMoves": 52,
+    "area": 100,
+    "clueCount": 17,
+    "cells": [
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "8"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-auxinpuzzle-blog-fc2-com-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "http://auxinpuzzle.blog.fc2.com",
+    "sourceUrl": "http://auxinpuzzle.blog.fc2.com/blog-entry-604.html",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/3n1jajlc2ubqia9h8jaeziaqjajh7jagm5ja7",
+    "numberRequiredMoves": 60,
+    "area": 100,
+    "clueCount": 14,
+    "cells": [
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "8"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "7"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1"
+      }
+    ]
+  },
+  {
+    "id": "tapa-auxinpuzzle-blog-fc2-com-10x10-2",
+    "width": 10,
+    "height": 10,
+    "sourceName": "http://auxinpuzzle.blog.fc2.com",
+    "sourceUrl": "http://auxinpuzzle.blog.fc2.com/blog-entry-624.html",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/qalgalkael2jalgals8ialgalr3jalgalha7g9zg",
+    "numberRequiredMoves": 58,
+    "area": 100,
+    "clueCount": 14,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "8"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-aotai-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "aotai_",
+    "sourceUrl": "https://twitter.com/aotai_/status/708215553966538752",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/gajqali9r1n.i4i3wa0g0iaku.g1a7j.j",
+    "numberRequiredMoves": 48,
+    "area": 100,
+    "clueCount": 14,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "- -"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "0"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "-"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  },
+  {
+    "id": "tapa-quad-r-angle-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "QUad_R_ANgle",
+    "sourceUrl": "https://twitter.com/QUad_R_ANgle/status/1153983161577029632",
+    "puzzlinkUrl": "http://puzz.link/p?tapa/10/10/a7va9g2iaega9kaavaehbmv5ka9ga8ia8gakv2",
+    "numberRequiredMoves": 51,
+    "area": 100,
+    "clueCount": 14,
+    "cells": [
+      {
+        "type": "clue",
+        "label": "1 1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      }
+    ]
+  },
+  {
+    "id": "tapa-ft029-9x9",
+    "width": 9,
+    "height": 9,
+    "sourceName": "ft029",
+    "sourceUrl": "https://ft029puzzles.blogspot.com/2022/01/5-tapas-one-of-which-is-secretly-tapa.html",
+    "puzzlinkUrl": "https://puzz.link/p?tapa/9/9/1m1iaegaes2k2q2halh2s2g2i1m1",
+    "numberRequiredMoves": 25,
+    "area": 81,
+    "clueCount": 13,
+    "cells": [
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "3 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1"
+      }
+    ]
+  },
+  {
+    "id": "tapa-feadoor-10x10",
+    "width": 10,
+    "height": 10,
+    "sourceName": "feadoor",
+    "sourceUrl": "https://feadoor.blogspot.com/2021/03/puzzle-93-tapa.html",
+    "puzzlinkUrl": "https://puzz.link/p?tapa/10/10/taaha9jbqh6h5jafmaakaaja9ka9mbqjaaha9hafj6h5t",
+    "numberRequiredMoves": 59,
+    "area": 100,
+    "clueCount": 16,
+    "cells": [
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "6"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 2 2"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 4"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "1 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "2 3"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "6"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "clue",
+        "label": "5"
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      },
+      {
+        "type": "unknown",
+        "label": ""
+      }
+    ]
+  }
+]

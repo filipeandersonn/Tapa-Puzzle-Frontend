@@ -2,18 +2,23 @@
   'use strict';
 
   // ---------------------------------------------------------------------
-  // Data: sample boards.
+  // Data: real Tapa boards from the Pencil Puzzle Bench dataset.
   //
-  // These 9 boards are generated locally so the UI has something to show.
-  // They are NOT the real Pencil Puzzle Bench dataset (653 real Tapa
-  // boards) and are not fetched from any live database. `fetchBoards()`
-  // below is the single seam meant to be replaced by a real network call
-  // (e.g. a static JSON export of the dataset, or an API) once one exists.
+  // assets/boards.json holds 15 real Tapa puzzles (id, real width/height,
+  // real clue positions/values, real source author + link, real solution
+  // move count) extracted from the `golden_300.jsonl` file bundled inside
+  // https://github.com/approximatelabs/pencil-puzzle-bench — decoded with
+  // that repo's own pzpr.js puzzle engine, not guessed. It is a snapshot
+  // taken once, not a live connection: the full dataset has ~62k puzzles
+  // (hosted on HuggingFace as bluecoconut/pencil-puzzle-bench), of which
+  // this is a small, real slice. See README for how to pull in more.
+  //
+  // `fetchBoards()` is the seam: swap the fetch() below for a real API
+  // once one exists, without touching the rest of the app.
   // ---------------------------------------------------------------------
 
   var PORTE_LABEL = { pequeno: 'Pequeno', 'médio': 'Médio', grande: 'Grande', extragrande: 'Extragrande' };
-  var PERFIL_LABEL = { baixo: 'Baixo', 'médio': 'Médio', alto: 'Alto', timeout: 'Timeout' };
-  var PORTE_DIM = { pequeno: 7, 'médio': 10, grande: 13, extragrande: 18 };
+  var COMPLEXIDADE_LABEL = { baixa: 'Baixa', 'média': 'Média', alta: 'Alta' };
 
   function escapeHtml(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (ch) {
@@ -21,90 +26,91 @@
     });
   }
 
+  function safeHref(url) {
+    return /^https?:\/\//i.test(url || '') ? url : '#';
+  }
+
   function fmtInt(n) { return Math.round(n).toLocaleString('pt-BR'); }
   function fmtSec(n) { return n.toFixed(1).replace('.', ',') + ' s'; }
 
-  function seededRandom(seed) {
-    var s = seed;
-    return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  // Classification cutoffs match the ones used in the PPBench experiment
+  // report ("maior dimensão até 8 / até 10 / até 15 / acima de 15").
+  function classifyPorte(maxDim) {
+    if (maxDim <= 8) { return 'pequeno'; }
+    if (maxDim <= 10) { return 'médio'; }
+    if (maxDim <= 15) { return 'grande'; }
+    return 'extragrande';
   }
 
-  function sizing(dim, targetPx, gapPx, minCell, ratio, minFont) {
-    var cell = Math.max(minCell, Math.floor((targetPx - (dim - 1) * gapPx) / dim));
+  // NOT the report's propagation/search triage (baixo/médio/alto/timeout)
+  // — we don't have a solver running here to measure that. This is a
+  // simple proxy (required-moves per cell, split into thirds across the
+  // loaded set) so the library can still be filtered by roughly how
+  // fiddly a puzzle is. Labelled "Complexidade" in the UI to not be
+  // confused with the report's metric.
+  function classifyComplexidade(boards) {
+    var ranked = boards.slice().sort(function (a, b) {
+      return (a.numberRequiredMoves / a.area) - (b.numberRequiredMoves / b.area);
+    });
+    var third = Math.ceil(ranked.length / 3);
+    ranked.forEach(function (b, i) {
+      b.complexidade = i < third ? 'baixa' : (i < third * 2 ? 'média' : 'alta');
+    });
+  }
+
+  function sizing(w, h, targetPx, gapPx, minCell, ratio, minFont) {
+    var maxDim = Math.max(w, h);
+    var cell = Math.max(minCell, Math.floor((targetPx - (maxDim - 1) * gapPx) / maxDim));
     var font = Math.max(minFont, Math.round(cell * ratio));
     return { cell: cell, font: font };
   }
 
-  function makeCells(seed, dim) {
-    var rnd = seededRandom(seed);
-    var cells = [];
-    var total = dim * dim;
-    for (var i = 0; i < total; i++) {
-      var r = rnd();
-      if (r < 0.16) { cells.push({ type: 'clue', label: String(Math.floor(rnd() * 5)) }); }
-      else if (r < 0.34) { cells.push({ type: 'black', label: '' }); }
-      else if (r < 0.62) { cells.push({ type: 'frontier', label: '' }); }
-      else { cells.push({ type: 'unknown', label: '' }); }
-    }
-    return cells;
-  }
-
-  function buildSampleBoards() {
-    var defs = [
-      { id: 'PPB-0417', source: 'puzz.link · #A231', porte: 'pequeno', perfil: 'baixo', seed: 11 },
-      { id: 'PPB-1182', source: 'Nikoli · arquivo', porte: 'médio', perfil: 'médio', seed: 27 },
-      { id: 'PPB-0933', source: 'janko.at · coleção', porte: 'médio', perfil: 'alto', seed: 43 },
-      { id: 'PPB-2044', source: 'puzz.link · #B087', porte: 'grande', perfil: 'timeout', seed: 59 },
-      { id: 'PPB-0561', source: 'Conceptis · arquivo', porte: 'pequeno', perfil: 'médio', seed: 73 },
-      { id: 'PPB-1739', source: 'puzz.link · #C412', porte: 'extragrande', perfil: 'timeout', seed: 91 },
-      { id: 'PPB-0298', source: 'Nikoli · arquivo', porte: 'médio', perfil: 'baixo', seed: 107 },
-      { id: 'PPB-1455', source: 'janko.at · coleção', porte: 'grande', perfil: 'alto', seed: 131 },
-      { id: 'PPB-0812', source: 'puzz.link · #A905', porte: 'pequeno', perfil: 'baixo', seed: 149 }
-    ];
-    return defs.map(function (d) {
-      var dim = PORTE_DIM[d.porte];
-      return Object.assign({}, d, { dim: dim, cells: makeCells(d.seed, dim) });
-    });
-  }
-
-  // Swap this for a real fetch() against a PPBench-derived API or a
-  // static JSON manifest when one exists. Kept async on purpose so the
-  // call site never has to change.
   function fetchBoards() {
-    return Promise.resolve(buildSampleBoards());
+    return fetch('assets/boards.json')
+      .then(function (r) {
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.json();
+      })
+      .then(function (raw) {
+        raw.forEach(function (b, i) {
+          b.porte = classifyPorte(Math.max(b.width, b.height));
+          // Deterministic subset of unknown cells used only to animate the
+          // "solving" preview — not derived from any real solution data.
+          b.cells.forEach(function (c, ci) { c.anim = c.type === 'unknown' && ci % 3 === 1; });
+        });
+        classifyComplexidade(raw);
+        return raw;
+      });
   }
 
   function previewClass(type) {
-    if (type === 'clue') { return 'cell cell-clue'; }
-    if (type === 'black') { return 'cell cell-black'; }
-    return 'cell cell-unknown';
+    return type === 'clue' ? 'cell cell-clue' : 'cell cell-unknown';
   }
 
   function liveClass(cell, running, done, solved) {
     if (cell.type === 'clue') { return 'cell cell-clue'; }
-    if (cell.type === 'black') { return 'cell cell-black'; }
-    if (cell.type === 'frontier') {
+    if (cell.anim) {
       if (done) { return solved ? 'cell cell-black' : 'cell cell-unknown'; }
       if (running) { return 'cell cell-anim'; }
-      return 'cell cell-unknown';
     }
     return 'cell cell-unknown';
   }
 
   function decorate(b) {
-    var thumb = sizing(b.dim, 128, 2, 4, 0.5, 6);
-    var main = sizing(b.dim, 320, 3, 10, 0.42, 9);
+    var thumb = sizing(b.width, b.height, 128, 2, 4, 0.5, 6);
+    var main = sizing(b.width, b.height, 320, 3, 10, 0.42, 9);
     return Object.assign({}, b, {
       porteLabel: PORTE_LABEL[b.porte],
-      perfilLabel: b.perfil === 'timeout' ? 'Timeout 0,25s' : PERFIL_LABEL[b.perfil],
+      complexidadeLabel: COMPLEXIDADE_LABEL[b.complexidade],
       porteBadgeClass: 'badge badge-neutral',
-      perfilBadgeClass: b.perfil === 'timeout' ? 'badge badge-warn' : 'badge badge-neutral',
+      complexidadeBadgeClass: b.complexidade === 'alta' ? 'badge badge-warn' : 'badge badge-neutral',
       cellPxThumb: thumb.cell,
       fontPxThumb: thumb.font,
       cellPxMain: main.cell,
       fontPxMain: main.font,
       previewCells: b.cells.map(function (c) {
-        return { cls: previewClass(c.type), label: c.type === 'clue' ? c.label : '', px: thumb.cell, fontPx: thumb.font };
+        var multi = c.type === 'clue' && c.label.indexOf(' ') !== -1;
+        return { cls: previewClass(c.type), label: c.type === 'clue' ? c.label : '', px: thumb.cell, fontPx: multi ? Math.round(thumb.font * 0.6) : thumb.font };
       })
     });
   }
@@ -115,11 +121,12 @@
 
   var state = {
     loading: true,
+    loadError: false,
     boards: [],
     view: 'library',
     query: '',
     filterPorte: 'todos',
-    filterPerfil: 'todos',
+    filterComplexidade: 'todos',
     selectedBoardId: null,
     testName: '',
     running: false,
@@ -152,7 +159,7 @@
   }
 
   function setFilterPorte(v) { state.filterPorte = v; render(); }
-  function setFilterPerfil(v) { state.filterPerfil = v; render(); }
+  function setFilterComplexidade(v) { state.filterComplexidade = v; render(); }
 
   function onStop() {
     if (intervalId) { clearInterval(intervalId); intervalId = null; }
@@ -188,7 +195,7 @@
     var t0 = Date.now();
     var willTimeOut = Math.random() < 0.18;
     var targetSeconds = willTimeOut ? 5.4 : 3.0 + Math.random() * 2.2;
-    var rate = 560 + ((board ? board.seed : 40) % 300);
+    var rate = 560 + (board ? (board.width * 31 + board.height * 7 + board.clueCount) % 300 : 40);
 
     intervalId = setInterval(function () {
       var elapsed = (Date.now() - t0) / 1000;
@@ -228,27 +235,28 @@
     var decoratedBoards = s.boards.map(decorate);
     var filteredBoards = decoratedBoards.filter(function (b) {
       if (s.filterPorte !== 'todos' && b.porte !== s.filterPorte) { return false; }
-      if (s.filterPerfil !== 'todos' && b.perfil !== s.filterPerfil) { return false; }
-      if (q && b.id.toLowerCase().indexOf(q) === -1 && b.source.toLowerCase().indexOf(q) === -1) { return false; }
+      if (s.filterComplexidade !== 'todos' && b.complexidade !== s.filterComplexidade) { return false; }
+      if (q && b.id.toLowerCase().indexOf(q) === -1 && b.sourceName.toLowerCase().indexOf(q) === -1) { return false; }
       return true;
     });
 
     var porteChips = ['todos', 'pequeno', 'médio', 'grande', 'extragrande'].map(function (key) {
       return { key: key, label: key === 'todos' ? 'Todos' : PORTE_LABEL[key], active: s.filterPorte === key };
     });
-    var perfilChips = ['todos', 'baixo', 'médio', 'alto', 'timeout'].map(function (key) {
-      return { key: key, label: key === 'todos' ? 'Todos' : PERFIL_LABEL[key], active: s.filterPerfil === key };
+    var complexidadeChips = ['todos', 'baixa', 'média', 'alta'].map(function (key) {
+      return { key: key, label: key === 'todos' ? 'Todos' : COMPLEXIDADE_LABEL[key], active: s.filterComplexidade === key };
     });
 
     var rawSelected = s.boards.filter(function (b) { return b.id === s.selectedBoardId; })[0] || null;
     var selectedBoard = rawSelected ? decorate(rawSelected) : null;
     var selectedCells = rawSelected ? rawSelected.cells.map(function (c, i) {
+      var multi = c.type === 'clue' && c.label.indexOf(' ') !== -1;
       return {
         cls: liveClass(c, s.running, s.done, s.solved),
         label: c.type === 'clue' ? c.label : '',
         animDelay: ((i * 0.13) % 1.1).toFixed(2),
         px: selectedBoard.cellPxMain,
-        fontPx: selectedBoard.fontPxMain
+        fontPx: multi ? Math.round(selectedBoard.fontPxMain * 0.6) : selectedBoard.fontPxMain
       };
     }) : [];
 
@@ -282,8 +290,8 @@
 
     return {
       isLibrary: s.view === 'library', isSolver: s.view === 'solver', isResults: s.view === 'results',
-      filteredBoards: filteredBoards, noResults: filteredBoards.length === 0,
-      porteChips: porteChips, perfilChips: perfilChips,
+      filteredBoards: filteredBoards, noResults: !s.loading && !s.loadError && filteredBoards.length === 0,
+      porteChips: porteChips, complexidadeChips: complexidadeChips,
       hasSelectedBoard: !!selectedBoard, selectedBoard: selectedBoard, selectedCells: selectedCells,
       canStart: canStart, statusClass: statusClass, statusLabel: statusLabel, dotClass: dotClass,
       nodesDisplay: nodesDisplay, backtracksDisplay: backtracksDisplay, elapsedDisplay: elapsedDisplay,
@@ -302,8 +310,8 @@
     return '<div class="' + cell.cls + '" style="width:' + cell.px + 'px;height:' + cell.px + 'px;font-size:' + cell.fontPx + 'px;' + delay + '">' + escapeHtml(cell.label) + '</div>';
   }
 
-  function gridHtml(dim, cellPx, gapPx, cells) {
-    var style = 'display:grid;grid-template-columns:repeat(' + dim + ',' + cellPx + 'px);grid-template-rows:repeat(' + dim + ',' + cellPx + 'px);gap:' + gapPx + 'px;position:relative;';
+  function gridHtml(w, h, cellPx, gapPx, cells) {
+    var style = 'display:grid;grid-template-columns:repeat(' + w + ',' + cellPx + 'px);grid-template-rows:repeat(' + h + ',' + cellPx + 'px);gap:' + gapPx + 'px;position:relative;';
     return '<div style="' + style + '">' + cells.map(cellHtml).join('') + '</div>';
   }
 
@@ -334,14 +342,16 @@
       '<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">' +
         '<div style="display:flex;gap:14px;align-items:flex-start;">' +
           '<div style="background:#f6f4ec;padding:8px;border-radius:8px;flex-shrink:0;">' +
-            gridHtml(board.dim, board.cellPxThumb, 2, board.previewCells) +
+            gridHtml(board.width, board.height, board.cellPxThumb, 2, board.previewCells) +
           '</div>' +
           '<div style="min-width:0;">' +
-            '<div style="font-family:var(--font-mono);font-weight:600;font-size:14.5px;">' + escapeHtml(board.id) + '</div>' +
-            '<div style="margin-top:3px;font-size:12.5px;color:var(--text-secondary);">' + escapeHtml(board.source) + '</div>' +
+            '<div style="font-family:var(--font-mono);font-weight:600;font-size:13px;overflow-wrap:anywhere;">' + escapeHtml(board.id) + '</div>' +
+            '<div style="margin-top:5px;font-size:12.5px;color:var(--text-secondary);">' + board.width + '&times;' + board.height + ' &middot; ' +
+              '<a href="' + escapeHtml(safeHref(board.sourceUrl)) + '" target="_blank" rel="noopener">' + escapeHtml(board.sourceName) + '</a>' +
+            '</div>' +
             '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
               '<span class="' + board.porteBadgeClass + '">' + board.porteLabel + '</span>' +
-              '<span class="' + board.perfilBadgeClass + '">' + board.perfilLabel + '</span>' +
+              '<span class="' + board.complexidadeBadgeClass + '">' + board.complexidadeLabel + '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -358,9 +368,14 @@
     };
     var cards = vm.filteredBoards.map(renderBoardCard).join('');
     var empty = vm.noResults ? '<div class="card" style="padding:48px;text-align:center;margin-top:8px;"><p style="font-size:14.5px;color:var(--text-secondary);">Nenhum tabuleiro encontrado com esses filtros.</p></div>' : '';
-    var loading = state.loading ? '<div class="card" style="padding:48px;text-align:center;"><p style="font-size:14.5px;color:var(--text-secondary);">Carregando tabuleiros&hellip;</p></div>' : (
-      '<div class="grid-3">' + cards + '</div>' + empty
-    );
+    var body;
+    if (state.loading) {
+      body = '<div class="card" style="padding:48px;text-align:center;"><p style="font-size:14.5px;color:var(--text-secondary);">Carregando tabuleiros&hellip;</p></div>';
+    } else if (state.loadError) {
+      body = '<div class="card" style="padding:48px;text-align:center;"><p style="font-size:14.5px;color:var(--text-secondary);">Não foi possível carregar assets/boards.json.</p></div>';
+    } else {
+      body = '<div class="grid-3">' + cards + '</div>' + empty;
+    }
 
     return (
       '<div class="container view-enter" style="padding:48px 40px 100px;">' +
@@ -371,14 +386,14 @@
         '</div>' +
         '<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:28px;background:#eef4fb;border-color:rgba(42,120,214,0.20);">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--series-1)" stroke-width="1.7" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M12 8v0.5M12 11v5"/></svg>' +
-          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Os tabuleiros abaixo são dados de exemplo</strong> gerados localmente &mdash; ainda não conectados ao dataset real do Pencil Puzzle Bench.</p>' +
+          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Os 15 tabuleiros abaixo são reais</strong> &mdash; pistas e dimensões extraídas do dataset público Pencil Puzzle Bench &mdash; mas a execução em si ainda é simulada, sem solver conectado.</p>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px;">' +
-          '<input class="input" style="max-width:260px;" type="text" placeholder="Buscar por ID ou fonte" value="' + escapeHtml(state.query) + '" data-bind="query" />' +
+          '<input class="input" style="max-width:260px;" type="text" placeholder="Buscar por ID ou autor" value="' + escapeHtml(state.query) + '" data-bind="query" />' +
           '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Porte:</span>' + chips(vm.porteChips, 'set-porte') + '</div>' +
-          '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Perfil:</span>' + chips(vm.perfilChips, 'set-perfil') + '</div>' +
+          '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Complexidade:</span>' + chips(vm.complexidadeChips, 'set-complexidade') + '</div>' +
         '</div>' +
-        loading +
+        body +
       '</div>'
     );
   }
@@ -421,7 +436,7 @@
             '</div>' +
             '<div style="background:#f6f4ec;border-radius:12px;padding:16px;position:relative;overflow:hidden;">' +
               sweepDiv +
-              gridHtml(sb.dim, sb.cellPxMain, 3, vm.selectedCells) +
+              gridHtml(sb.width, sb.height, sb.cellPxMain, 3, vm.selectedCells) +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:16px;margin-top:14px;font-size:11.5px;color:var(--text-muted);">' +
               '<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#f7f6f0;border:1px solid #ded9c9;border-radius:2px;"></span>desconhecido</span>' +
@@ -431,11 +446,12 @@
           '</div>' +
           '<div style="display:flex;flex-direction:column;gap:18px;">' +
             '<div class="card" style="padding:22px;">' +
-              '<div style="font-family:var(--font-mono);font-weight:600;font-size:16px;margin-bottom:12px;">' + escapeHtml(sb.id) + '</div>' +
-              '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">' + escapeHtml(sb.source) + '</div>' +
+              '<div style="font-family:var(--font-mono);font-weight:600;font-size:14.5px;margin-bottom:12px;overflow-wrap:anywhere;">' + escapeHtml(sb.id) + '</div>' +
+              '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">' + sb.width + '&times;' + sb.height + ' &middot; por <a href="' + escapeHtml(safeHref(sb.sourceUrl)) + '" target="_blank" rel="noopener">' + escapeHtml(sb.sourceName) + '</a></div>' +
+              '<div style="font-size:12.5px;margin-bottom:12px;"><a href="' + escapeHtml(safeHref(sb.puzzlinkUrl)) + '" target="_blank" rel="noopener">Abrir tabuleiro original &#8599;</a></div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                 '<span class="' + sb.porteBadgeClass + '">' + sb.porteLabel + '</span>' +
-                '<span class="' + sb.perfilBadgeClass + '">' + sb.perfilLabel + '</span>' +
+                '<span class="' + sb.complexidadeBadgeClass + '">' + sb.complexidadeLabel + '</span>' +
               '</div>' +
             '</div>' +
             '<div class="card" style="padding:22px;">' +
@@ -462,7 +478,7 @@
         return (
           '<tr>' +
             '<td style="font-weight:600;">' + escapeHtml(r.name) + '</td>' +
-            '<td style="font-family:var(--font-mono);color:var(--text-secondary);">' + escapeHtml(r.boardLabel) + '</td>' +
+            '<td style="font-family:var(--font-mono);color:var(--text-secondary);font-size:12px;">' + escapeHtml(r.boardLabel) + '</td>' +
             '<td><span class="' + r.statusClass + '">' + r.statusLabel + '</span></td>' +
             '<td style="font-variant-numeric:tabular-nums;">' + r.nodesFmt + '</td>' +
             '<td style="font-variant-numeric:tabular-nums;">' + r.backtracksFmt + '</td>' +
@@ -501,7 +517,7 @@
     return (
       '<div style="border-top:1px solid var(--border);margin-top:20px;">' +
         '<div class="container" style="padding:28px 40px;display:flex;align-items:center;justify-content:space-between;">' +
-          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; dados de exemplo</span>' +
+          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; 15 tabuleiros reais do Pencil Puzzle Bench</span>' +
           '<span style="font-size:12.5px;color:var(--text-muted);">Conecte seu solver e acompanhe os testes aqui</span>' +
         '</div>' +
       '</div>'
@@ -542,7 +558,7 @@
     if (action === 'go-view') { setView(el.getAttribute('data-view')); }
     else if (action === 'select-board') { selectBoard(el.getAttribute('data-id')); }
     else if (action === 'set-porte') { setFilterPorte(el.getAttribute('data-value')); }
-    else if (action === 'set-perfil') { setFilterPerfil(el.getAttribute('data-value')); }
+    else if (action === 'set-complexidade') { setFilterComplexidade(el.getAttribute('data-value')); }
     else if (action === 'start') { onStart(); }
     else if (action === 'stop') { onStop(); }
     else if (action === 'reset') { onReset(); }
@@ -567,6 +583,11 @@
   fetchBoards().then(function (boards) {
     state.boards = boards;
     state.loading = false;
+    render();
+  }).catch(function (err) {
+    console.error('failed to load assets/boards.json', err);
+    state.loading = false;
+    state.loadError = true;
     render();
   });
 })();
