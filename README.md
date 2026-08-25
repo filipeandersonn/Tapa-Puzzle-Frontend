@@ -4,21 +4,46 @@ Frontend agnóstico ao método para testar solvers do jogo **Tapa**: biblioteca 
 
 HTML/CSS/JS puro — sem framework, sem build step, sem dependências. Abra `index.html` num navegador (via um servidor local, veja abaixo) ou publique a pasta como está.
 
-## Baixando e rodando localmente
+## Passo a passo para rodar
+
+Não precisa instalar nada além do que já vem no sistema (Python) ou, se preferir, Node — não tem `npm install`, não tem build. Só não dá pra abrir o `index.html` clicando duas vezes nele (`file://`): a Biblioteca carrega `assets/boards.json` via `fetch`, e o navegador bloqueia isso em arquivo local. Por isso os passos 3 e 4 abaixo.
+
+**1. Clone o repositório**
 
 ```bash
 git clone https://github.com/filipeandersonn/Tapa-Puzzle-Frontend.git
+```
+
+**2. Entre na pasta**
+
+```bash
 cd Tapa-Puzzle-Frontend
 ```
 
-Como é tudo estático (sem `npm install`, sem build), qualquer servidor HTTP simples funciona — só não pode ser aberto direto como `file://`, porque a biblioteca carrega `assets/boards.json` via `fetch`, e navegadores bloqueiam isso em arquivos locais:
+**3. Suba um servidor local** — escolha uma opção:
 
-```bash
-python3 -m http.server 8000
-# depois abra http://localhost:8000
-```
+- Com Python (Mac/Linux, ou Windows se tiver Python instalado):
+  ```bash
+  python3 -m http.server 8000
+  ```
+  No Windows, se `python3` não for reconhecido, tenta `python -m http.server 8000` ou `py -m http.server 8000`.
 
-Sem Python: `npx serve .` (Node) ou qualquer outro servidor estático funcionam do mesmo jeito — o único requisito é servir os arquivos por HTTP a partir da raiz do projeto (onde está o `index.html`).
+- Sem Python, com Node.js:
+  ```bash
+  npx serve .
+  ```
+  (na primeira vez ele pergunta se pode instalar o pacote `serve` — responda que sim)
+
+O terminal fica "preso" rodando o servidor — é esperado, deixa essa janela aberta enquanto for usar o site.
+
+**4. Abra no navegador**
+
+- Se usou Python: `http://localhost:8000`
+- Se usou `npx serve`: ele mesmo imprime o endereço no terminal (geralmente `http://localhost:3000`)
+
+**5. Pra parar o servidor**, quando terminar: volte na janela do terminal e aperte `Ctrl+C`.
+
+**Alternativa sem instalar nada:** se o GitHub Pages estiver ativado neste repositório (Settings → Pages), o site fica disponível direto em `https://filipeandersonn.github.io/Tapa-Puzzle-Frontend/`, sem precisar clonar nem rodar servidor nenhum.
 
 ## Estrutura
 
