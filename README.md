@@ -19,27 +19,29 @@ python3 -m http.server 8000
 index.html            página única
 assets/styles.css     tokens de design e todos os componentes visuais
 assets/app.js         estado da aplicação, render (innerHTML) e lógica de interação
-assets/boards.json    15 tabuleiros Tapa reais (ver proveniência abaixo)
+assets/boards.json    653 tabuleiros Tapa reais — todos os do dataset (ver proveniência abaixo)
 ```
 
 ## O que já funciona
 
-- **Biblioteca** — busca por ID/autor e filtros por porte (pequeno/médio/grande/extragrande, mesmos cortes do relatório do experimento) e por complexidade.
+- **Biblioteca** — 653 tabuleiros, paginados (30 por página), com busca por ID/autor e filtros por porte (pequeno/médio/grande/extragrande, mesmos cortes do relatório do experimento) e por complexidade. Tabuleiros muito grandes (dimensão alta o bastante pra virar milhares de células) mostram uma miniatura simplificada na Biblioteca em vez da grade real, só por questão de legibilidade e desempenho — a tela de Executar sempre mostra a grade real e completa, com rolagem se não couber.
 - **Executar** — seleciona um tabuleiro, dá nome ao teste, inicia e acompanha nós/backtracks/tempo subindo ao vivo (simulado) até "Resolvido" ou "Timeout".
 - **Resultados** — cada execução nomeada vira uma linha comparável, com métricas agregadas no topo.
 
 ## Os tabuleiros são reais
 
-`assets/boards.json` tem **15 tabuleiros Tapa reais** — pistas, posições e dimensões exatas, mais autor e link da fonte original — extraídos do arquivo `ppbench/bundled/golden_300.jsonl`, que vem dentro do próprio repositório [`approximatelabs/pencil-puzzle-bench`](https://github.com/approximatelabs/pencil-puzzle-bench) (300 tabuleiros curados de vários tipos; 15 deles são Tapa).
+`assets/boards.json` tem **os 653 tabuleiros Tapa reais** do dataset Pencil Puzzle Bench — pistas, posições e dimensões exatas, mais autor e link da fonte original de cada um.
 
-Como foi extraído: cada tabuleiro é descrito nesse dataset por uma `puzzlink_url` no formato compacto do [puzz.link](https://puzz.link/). Em vez de tentar decifrar esse formato "no olho", carreguei o próprio motor JS do repositório (`ppbench/vendor/pzprjs/dist/js/pzpr.js` + o módulo de regras `pzpr-variety/tapa.js`) num navegador headless, abri cada `puzzlink_url` com `new pzpr.Puzzle().open(url)` e li o grid já decodificado via `puzzle.getFileData()` — o mesmo método que o wrapper Python do próprio repositório (`ppbench/puzzle.py`) usa internamente. Isso garante que as pistas e posições batem exatamente com o que o motor oficial do dataset entende, sem gambiarra de parsing manual.
+Como foi obtido: o dataset completo (`full_dataset.jsonl`, ~62 mil tabuleiros de vários tipos) só é distribuído pelo HuggingFace (`bluecoconut/pencil-puzzle-bench`) — não vem dentro do repositório GitHub, que só traz embutida uma amostra de 300 tabuleiros curados (15 deles Tapa; foi o que este projeto usava antes desta atualização). O arquivo completo foi baixado à parte (em streaming, filtrando só as linhas `"pid":"tapa"` — 653 no total, batendo exatamente com o número citado no relatório do experimento) e trazido para cá.
+
+Cada tabuleiro é descrito nesse dataset por uma `puzzlink_url` no formato compacto do [puzz.link](https://puzz.link/). Em vez de tentar decifrar esse formato "no olho", carreguei o próprio motor JS do repositório GitHub (`ppbench/vendor/pzprjs/dist/js/pzpr.js` + o módulo de regras `pzpr-variety/tapa.js`) num navegador headless, abri cada uma das 653 `puzzlink_url` com `new pzpr.Puzzle().open(url)` e li o grid já decodificado via `puzzle.getFileData()` — o mesmo método que o wrapper Python do próprio repositório (`ppbench/puzzle.py`) usa internamente. As 653 decodificaram sem nenhum erro. Isso garante que as pistas e posições batem exatamente com o que o motor oficial do dataset entende, sem gambiarra de parsing manual.
 
 **O que isso significa na prática:**
-- Dimensões, posição e valor de cada pista: **reais**, verificados contra o motor oficial.
-- Porte (pequeno/médio/grande/extragrande): calculado com os mesmos cortes de dimensão do relatório do experimento (`RELATORIO_EXPERIMENTO_PPBENCH.md`).
-- Complexidade (baixa/média/alta): **não é** a métrica de triagem do relatório (que depende de rodar o solver). É um proxy simples — `number_required_moves / área`, dividido em terços entre os 15 tabuleiros — só para dar algo filtrável. Está rotulado como "Complexidade" na UI, não "Perfil", justamente para não ser confundido com a métrica do relatório.
+- Dimensões, posição e valor de cada pista: **reais**, verificados contra o motor oficial, para os 653.
+- Porte (pequeno/médio/grande/extragrande): calculado com os mesmos cortes de dimensão do relatório do experimento (`RELATORIO_EXPERIMENTO_PPBENCH.md`). Com o conjunto completo aparecem tabuleiros bem maiores que os 15 anteriores — o maior tem 44×44 (1.936 células), e há um 10×100 e um 45×30 também.
+- Complexidade (baixa/média/alta): **não é** a métrica de triagem do relatório (que depende de rodar o solver). É um proxy simples — `number_required_moves / área`, dividido em terços entre os 653 tabuleiros — só para dar algo filtrável. Está rotulado como "Complexidade" na UI, não "Perfil", justamente para não ser confundido com a métrica do relatório.
 - **A célula preta/resolvida não é real** — o dataset guarda a solução como uma sequência de cliques do mouse (`solution_enc`), não como um grid pronto; decodificar isso exigiria reproduzir os cliques no motor pzpr.js, o que não foi feito aqui. A animação "resolvendo" continua sendo simulada visualmente (um subconjunto fixo de células desconhecidas pulsando), só as pistas e a moldura do tabuleiro são reais.
-- Isto é um **retrato estático** de 15 tabuleiros, tirado uma vez, não uma conexão ao vivo com o GitHub. **15/15 é o total de tabuleiros Tapa que existem dentro do repositório GitHub** (`golden_300.jsonl` + `golden_30.jsonl`, este último sem nenhum Tapa) — não há mais nenhum escondido lá. O dataset completo tem ~62 mil tabuleiros (todos os tipos, com 653 Tapa segundo o relatório do experimento) hospedado **só no HuggingFace**, como `bluecoconut/pencil-puzzle-bench` — pegar mais tabuleiros Tapa exige esse arquivo (veja abaixo).
+- Isto é um **retrato estático**, tirado uma vez, não uma conexão ao vivo com o HuggingFace ou o GitHub. Atualizar exigiria repetir o processo acima (baixar o dataset de novo, rodar a extração de novo).
 
 ## O que ainda é simulado / não está conectado
 
@@ -50,5 +52,5 @@ Como foi extraído: cada tabuleiro é descrito nesse dataset por uma `puzzlink_u
 
 Dois pontos de extensão isolados em `assets/app.js`:
 
-1. `fetchBoards()` — hoje faz `fetch('assets/boards.json')`. Para trazer mais tabuleiros reais, gere um `boards.json` maior (o mesmo processo de extração acima funciona para qualquer `puzzlink_url` de tipo `tapa` no dataset completo do HuggingFace) ou troque por uma API de verdade.
+1. `fetchBoards()` — hoje faz `fetch('assets/boards.json')`. Para atualizar os 653 ou trazer outros tipos de tabuleiro, repita o processo de extração acima contra um `full_dataset.jsonl` mais novo, ou troque por uma API de verdade.
 2. `onStart()` — hoje simula a execução com `setInterval` e números pseudo-aleatórios. Para conectar um solver de verdade, troque esse trecho por uma chamada ao seu método (local, via WebSocket, ou via API) que vá emitindo atualizações de nós/backtracks/tempo e, ao final, resolvido ou timeout — o resto da interface (estado, tabela de resultados, badges) já está pronto para receber esses dados, seja qual for o método.

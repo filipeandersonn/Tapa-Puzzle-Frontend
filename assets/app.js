@@ -4,14 +4,12 @@
   // ---------------------------------------------------------------------
   // Data: real Tapa boards from the Pencil Puzzle Bench dataset.
   //
-  // assets/boards.json holds 15 real Tapa puzzles (id, real width/height,
-  // real clue positions/values, real source author + link, real solution
-  // move count) extracted from the `golden_300.jsonl` file bundled inside
-  // https://github.com/approximatelabs/pencil-puzzle-bench — decoded with
-  // that repo's own pzpr.js puzzle engine, not guessed. It is a snapshot
-  // taken once, not a live connection: the full dataset has ~62k puzzles
-  // (hosted on HuggingFace as bluecoconut/pencil-puzzle-bench), of which
-  // this is a small, real slice. See README for how to pull in more.
+  // assets/boards.json holds all 653 real Tapa puzzles from the dataset's
+  // full_dataset.jsonl (id, real width/height, real clue positions/values,
+  // real source author + link, real solution move count), decoded with
+  // the pzpr.js engine from https://github.com/approximatelabs/pencil-puzzle-bench
+  // — not guessed. It is a snapshot taken once, not a live connection.
+  // See README for provenance and how to refresh it.
   //
   // `fetchBoards()` is the seam: swap the fetch() below for a real API
   // once one exists, without touching the rest of the app.
@@ -19,6 +17,12 @@
 
   var PORTE_LABEL = { pequeno: 'Pequeno', 'médio': 'Médio', grande: 'Grande', extragrande: 'Extragrande' };
   var COMPLEXIDADE_LABEL = { baixa: 'Baixa', 'média': 'Média', alta: 'Alta' };
+  var PAGE_SIZE = 30;
+  // Above this many cells, a full-resolution thumbnail is both illegible
+  // and expensive to render 30-at-a-time in the library grid, so the card
+  // shows a simplified placeholder instead. The Solver view (one board at
+  // a time) still renders every real board at full resolution.
+  var HUGE_THUMB_AREA = 900;
 
   function escapeHtml(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (ch) {
@@ -108,7 +112,8 @@
       fontPxThumb: thumb.font,
       cellPxMain: main.cell,
       fontPxMain: main.font,
-      previewCells: b.cells.map(function (c) {
+      hugeThumb: b.area > HUGE_THUMB_AREA,
+      previewCells: b.area > HUGE_THUMB_AREA ? [] : b.cells.map(function (c) {
         var multi = c.type === 'clue' && c.label.indexOf(' ') !== -1;
         return { cls: previewClass(c.type), label: c.type === 'clue' ? c.label : '', px: thumb.cell, fontPx: multi ? Math.round(thumb.font * 0.6) : thumb.font };
       })
@@ -127,6 +132,7 @@
     query: '',
     filterPorte: 'todos',
     filterComplexidade: 'todos',
+    page: 1,
     selectedBoardId: null,
     testName: '',
     running: false,
@@ -158,8 +164,9 @@
     render();
   }
 
-  function setFilterPorte(v) { state.filterPorte = v; render(); }
-  function setFilterComplexidade(v) { state.filterComplexidade = v; render(); }
+  function setFilterPorte(v) { state.filterPorte = v; state.page = 1; render(); }
+  function setFilterComplexidade(v) { state.filterComplexidade = v; state.page = 1; render(); }
+  function goPage(p) { state.page = p; render(); var appEl = document.getElementById('app'); if (appEl) { appEl.scrollIntoView({ block: 'start' }); } }
 
   function onStop() {
     if (intervalId) { clearInterval(intervalId); intervalId = null; }
@@ -240,6 +247,12 @@
       return true;
     });
 
+    var totalPages = Math.max(1, Math.ceil(filteredBoards.length / PAGE_SIZE));
+    var page = Math.min(Math.max(1, s.page), totalPages);
+    var pageBoards = filteredBoards.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    var pageStart = filteredBoards.length ? (page - 1) * PAGE_SIZE + 1 : 0;
+    var pageEnd = Math.min(page * PAGE_SIZE, filteredBoards.length);
+
     var porteChips = ['todos', 'pequeno', 'médio', 'grande', 'extragrande'].map(function (key) {
       return { key: key, label: key === 'todos' ? 'Todos' : PORTE_LABEL[key], active: s.filterPorte === key };
     });
@@ -291,6 +304,8 @@
     return {
       isLibrary: s.view === 'library', isSolver: s.view === 'solver', isResults: s.view === 'results',
       filteredBoards: filteredBoards, noResults: !s.loading && !s.loadError && filteredBoards.length === 0,
+      pageBoards: pageBoards, page: page, totalPages: totalPages, hasPrevPage: page > 1, hasNextPage: page < totalPages,
+      pageStart: pageStart, pageEnd: pageEnd, resultCount: filteredBoards.length,
       porteChips: porteChips, complexidadeChips: complexidadeChips,
       hasSelectedBoard: !!selectedBoard, selectedBoard: selectedBoard, selectedCells: selectedCells,
       canStart: canStart, statusClass: statusClass, statusLabel: statusLabel, dotClass: dotClass,
@@ -338,12 +353,16 @@
   }
 
   function renderBoardCard(board) {
+    var thumb = board.hugeThumb
+      ? '<div style="background:#f6f4ec;padding:8px;border-radius:8px;flex-shrink:0;width:128px;height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">' +
+          '<span style="font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--text-secondary);">' + board.width + '&times;' + board.height + '</span>' +
+          '<span style="font-size:10px;color:var(--text-muted);text-align:center;">grade grande<br/>demais p/ miniatura</span>' +
+        '</div>'
+      : '<div style="background:#f6f4ec;padding:8px;border-radius:8px;flex-shrink:0;">' + gridHtml(board.width, board.height, board.cellPxThumb, 2, board.previewCells) + '</div>';
     return (
       '<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">' +
         '<div style="display:flex;gap:14px;align-items:flex-start;">' +
-          '<div style="background:#f6f4ec;padding:8px;border-radius:8px;flex-shrink:0;">' +
-            gridHtml(board.width, board.height, board.cellPxThumb, 2, board.previewCells) +
-          '</div>' +
+          thumb +
           '<div style="min-width:0;">' +
             '<div style="font-family:var(--font-mono);font-weight:600;font-size:13px;overflow-wrap:anywhere;">' + escapeHtml(board.id) + '</div>' +
             '<div style="margin-top:5px;font-size:12.5px;color:var(--text-secondary);">' + board.width + '&times;' + board.height + ' &middot; ' +
@@ -366,15 +385,25 @@
         return '<span class="chip' + (c.active ? ' active' : '') + '" data-action="' + action + '" data-value="' + c.key + '">' + c.label + '</span>';
       }).join('');
     };
-    var cards = vm.filteredBoards.map(renderBoardCard).join('');
+    var cards = vm.pageBoards.map(renderBoardCard).join('');
     var empty = vm.noResults ? '<div class="card" style="padding:48px;text-align:center;margin-top:8px;"><p style="font-size:14.5px;color:var(--text-secondary);">Nenhum tabuleiro encontrado com esses filtros.</p></div>' : '';
+    var resultLine = (!state.loading && !state.loadError && vm.resultCount > 0)
+      ? '<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:16px;">Mostrando ' + vm.pageStart + '&ndash;' + vm.pageEnd + ' de ' + vm.resultCount + ' tabuleiro' + (vm.resultCount === 1 ? '' : 's') + '</p>'
+      : '';
+    var pager = (!state.loading && !state.loadError && vm.totalPages > 1)
+      ? '<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;">' +
+          '<button class="btn btn-ghost"' + (vm.hasPrevPage ? '' : ' disabled') + ' data-action="page" data-value="' + (vm.page - 1) + '">&larr; Anterior</button>' +
+          '<span style="font-size:13px;color:var(--text-secondary);">Página ' + vm.page + ' de ' + vm.totalPages + '</span>' +
+          '<button class="btn btn-ghost"' + (vm.hasNextPage ? '' : ' disabled') + ' data-action="page" data-value="' + (vm.page + 1) + '">Próxima &rarr;</button>' +
+        '</div>'
+      : '';
     var body;
     if (state.loading) {
       body = '<div class="card" style="padding:48px;text-align:center;"><p style="font-size:14.5px;color:var(--text-secondary);">Carregando tabuleiros&hellip;</p></div>';
     } else if (state.loadError) {
       body = '<div class="card" style="padding:48px;text-align:center;"><p style="font-size:14.5px;color:var(--text-secondary);">Não foi possível carregar assets/boards.json.</p></div>';
     } else {
-      body = '<div class="grid-3">' + cards + '</div>' + empty;
+      body = resultLine + '<div class="grid-3">' + cards + '</div>' + empty + pager;
     }
 
     return (
@@ -386,7 +415,7 @@
         '</div>' +
         '<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:28px;background:#eef4fb;border-color:rgba(42,120,214,0.20);">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--series-1)" stroke-width="1.7" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M12 8v0.5M12 11v5"/></svg>' +
-          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Os 15 tabuleiros abaixo são reais</strong> &mdash; pistas e dimensões extraídas do dataset público Pencil Puzzle Bench &mdash; mas a execução em si ainda é simulada, sem solver conectado.</p>' +
+          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Os 653 tabuleiros abaixo são reais</strong> &mdash; todos os Tapa do dataset público Pencil Puzzle Bench, com pistas e dimensões extraídas do arquivo oficial &mdash; mas a execução em si ainda é simulada, sem solver conectado.</p>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px;">' +
           '<input class="input" style="max-width:260px;" type="text" placeholder="Buscar por ID ou autor" value="' + escapeHtml(state.query) + '" data-bind="query" />' +
@@ -434,7 +463,7 @@
               '<span style="font-size:13px;color:var(--text-secondary);font-weight:500;">Pré-visualização</span>' +
               '<span class="' + vm.statusClass + '"><span class="' + vm.dotClass + '"></span>' + vm.statusLabel + '</span>' +
             '</div>' +
-            '<div style="background:#f6f4ec;border-radius:12px;padding:16px;position:relative;overflow:hidden;">' +
+            '<div style="background:#f6f4ec;border-radius:12px;padding:16px;position:relative;overflow:auto;max-height:440px;">' +
               sweepDiv +
               gridHtml(sb.width, sb.height, sb.cellPxMain, 3, vm.selectedCells) +
             '</div>' +
@@ -517,7 +546,7 @@
     return (
       '<div style="border-top:1px solid var(--border);margin-top:20px;">' +
         '<div class="container" style="padding:28px 40px;display:flex;align-items:center;justify-content:space-between;">' +
-          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; 15 tabuleiros reais do Pencil Puzzle Bench</span>' +
+          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; 653 tabuleiros reais do Pencil Puzzle Bench</span>' +
           '<span style="font-size:12.5px;color:var(--text-muted);">Conecte seu solver e acompanhe os testes aqui</span>' +
         '</div>' +
       '</div>'
@@ -559,6 +588,7 @@
     else if (action === 'select-board') { selectBoard(el.getAttribute('data-id')); }
     else if (action === 'set-porte') { setFilterPorte(el.getAttribute('data-value')); }
     else if (action === 'set-complexidade') { setFilterComplexidade(el.getAttribute('data-value')); }
+    else if (action === 'page') { goPage(parseInt(el.getAttribute('data-value'), 10)); }
     else if (action === 'start') { onStart(); }
     else if (action === 'stop') { onStop(); }
     else if (action === 'reset') { onReset(); }
@@ -567,7 +597,7 @@
   app.addEventListener('input', function (e) {
     var bind = e.target.getAttribute && e.target.getAttribute('data-bind');
     if (!bind) { return; }
-    if (bind === 'query') { state.query = e.target.value; render(); }
+    if (bind === 'query') { state.query = e.target.value; state.page = 1; render(); }
     else if (bind === 'testName') { state.testName = e.target.value; render(); }
   });
 
