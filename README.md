@@ -4,14 +4,21 @@ Frontend agnóstico ao método para testar solvers do jogo **Tapa**: biblioteca 
 
 HTML/CSS/JS puro — sem framework, sem build step, sem dependências. Abra `index.html` num navegador (via um servidor local, veja abaixo) ou publique a pasta como está.
 
-## Rodando localmente
+## Baixando e rodando localmente
 
-Como é tudo estático, qualquer servidor HTTP simples funciona (precisa ser HTTP, não `file://`, porque a biblioteca carrega `assets/boards.json` via `fetch`):
+```bash
+git clone https://github.com/filipeandersonn/Tapa-Puzzle-Frontend.git
+cd Tapa-Puzzle-Frontend
+```
+
+Como é tudo estático (sem `npm install`, sem build), qualquer servidor HTTP simples funciona — só não pode ser aberto direto como `file://`, porque a biblioteca carrega `assets/boards.json` via `fetch`, e navegadores bloqueiam isso em arquivos locais:
 
 ```bash
 python3 -m http.server 8000
 # depois abra http://localhost:8000
 ```
+
+Sem Python: `npx serve .` (Node) ou qualquer outro servidor estático funcionam do mesmo jeito — o único requisito é servir os arquivos por HTTP a partir da raiz do projeto (onde está o `index.html`).
 
 ## Estrutura
 
@@ -50,7 +57,82 @@ Cada tabuleiro é descrito nesse dataset por uma `puzzlink_url` no formato compa
 
 ## Como conectar de verdade
 
-Dois pontos de extensão isolados em `assets/app.js`:
+Dois pontos de extensão isolados em `assets/app.js`, para os dois pedaços que hoje são simulados/estáticos.
 
-1. `fetchBoards()` — hoje faz `fetch('assets/boards.json')`. Para atualizar os 653 ou trazer outros tipos de tabuleiro, repita o processo de extração acima contra um `full_dataset.jsonl` mais novo, ou troque por uma API de verdade.
-2. `onStart()` — hoje simula a execução com `setInterval` e números pseudo-aleatórios. Para conectar um solver de verdade, troque esse trecho por uma chamada ao seu método (local, via WebSocket, ou via API) que vá emitindo atualizações de nós/backtracks/tempo e, ao final, resolvido ou timeout — o resto da interface (estado, tabela de resultados, badges) já está pronto para receber esses dados, seja qual for o método.
+### 1. Trazer mais/outros tabuleiros — `fetchBoards()`
+
+Hoje faz `fetch('assets/boards.json')`. Para atualizar os 653 ou trazer outros tipos de tabuleiro, repita o processo de extração descrito acima contra um `full_dataset.jsonl` mais novo, ou troque por uma API de verdade.
+
+### 2. Conectar seu solver de verdade — `onStart()`
+
+Hoje `onStart()` simula a execução com `setInterval` e números pseudo-aleatórios (veja o código em `assets/app.js`, é a função que roda quando o usuário clica em "Iniciar teste"). Ela não sabe nada sobre nenhum método específico — só manipula um objeto `state` simples e chama `render()` depois de cada mudança. É esse objeto que a interface inteira observa, então conectar um solver real é só **fazer o seu método escrever nesses mesmos campos, no lugar do `setInterval` fake**:
+
+| Campo em `state` | Tipo | Quando setar |
+|---|---|---|
+| `state.running` | `boolean` | `true` assim que o teste começa, `false` quando termina ou é parado |
+| `state.done` | `boolean` | `true` só quando o solver terminou (resolvido ou timeout) |
+| `state.solved` | `boolean` | `true` se resolveu, `false` se deu timeout/falhou |
+| `state.nodes` | `number` | nós explorados até agora (atualiza durante a execução) |
+| `state.backtracks` | `number` | backtracks até agora |
+| `state.elapsed` | `number` | segundos decorridos (float, ex: `3.42`) |
+| `state.history` | `array` | ao terminar, adicione `{ id, name, boardId, nodes, backtracks, elapsed, solved }` no início do array |
+
+O tabuleiro escolhido está em `state.selectedBoardId` (bate com o `id` de algum item de `state.boards` — cada um tem `width`, `height`, `cells: [{type: 'clue'|'unknown', label}]`, ou seja, dá pra montar a matriz preto/branco/pista que o seu solver espera a partir daí) e o nome do teste em `state.testName`.
+
+**Exemplo — polling numa API REST**, substituindo o corpo de `onStart()`:
+
+```javascript
+function onStart() {
+  if (state.running) { return; }
+  var board = state.boards.filter(function (b) { return b.id === state.selectedBoardId; })[0];
+  var name = (state.testName && state.testName.trim()) || ('teste-' + (state.history.length + 1));
+  state.running = true; state.done = false; state.solved = false;
+  state.nodes = 0; state.backtracks = 0; state.elapsed = 0; state.testName = name;
+  render();
+
+  var t0 = Date.now();
+  fetch('https://meu-solver.exemplo.com/resolver', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ width: board.width, height: board.height, cells: board.cells })
+  }).then(function (r) { return r.json(); })
+    .then(function (job) {
+      // job.id identifica a execução no seu backend; ajuste ao formato da sua API
+      intervalId = setInterval(function () {
+        fetch('https://meu-solver.exemplo.com/resolver/' + job.id).then(function (r) { return r.json(); }).then(function (status) {
+          state.nodes = status.nodes;
+          state.backtracks = status.backtracks;
+          state.elapsed = (Date.now() - t0) / 1000;
+          if (status.finished) {
+            clearInterval(intervalId); intervalId = null;
+            state.running = false; state.done = true; state.solved = status.solved;
+            state.history = [{ id: t0, name: name, boardId: board.id, nodes: status.nodes, backtracks: status.backtracks, elapsed: state.elapsed, solved: status.solved }].concat(state.history);
+          }
+          render();
+        });
+      }, 300);
+    });
+}
+```
+
+**Exemplo — streaming por WebSocket** (troque a parte de `fetch(...).then(...)` acima):
+
+```javascript
+var ws = new WebSocket('wss://meu-solver.exemplo.com/resolver');
+ws.onopen = function () {
+  ws.send(JSON.stringify({ width: board.width, height: board.height, cells: board.cells }));
+};
+ws.onmessage = function (ev) {
+  var msg = JSON.parse(ev.data); // ex.: { nodes, backtracks, finished, solved }
+  state.nodes = msg.nodes;
+  state.backtracks = msg.backtracks;
+  state.elapsed = (Date.now() - t0) / 1000;
+  if (msg.finished) {
+    state.running = false; state.done = true; state.solved = msg.solved;
+    state.history = [{ id: t0, name: name, boardId: board.id, nodes: msg.nodes, backtracks: msg.backtracks, elapsed: state.elapsed, solved: msg.solved }].concat(state.history);
+  }
+  render();
+};
+```
+
+Em ambos os casos, o resto da interface — badges de status, tabela de Resultados, médias agregadas — já funciona sem nenhuma outra alteração, porque só lê esses mesmos campos de `state`. Isso vale pra qualquer método: LLM, busca exata, heurística evoluída, o que for — a interface nunca sabe qual é.
