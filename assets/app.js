@@ -2,21 +2,34 @@
   'use strict';
 
   // ---------------------------------------------------------------------
-  // Data: real Tapa boards from the Pencil Puzzle Bench dataset.
+  // Data: real Tapa boards from two sources.
   //
-  // assets/boards.json holds all 653 real Tapa puzzles from the dataset's
-  // full_dataset.jsonl (id, real width/height, real clue positions/values,
-  // real source author + link, real solution move count), decoded with
-  // the pzpr.js engine from https://github.com/approximatelabs/pencil-puzzle-bench
-  // — not guessed. It is a snapshot taken once, not a live connection.
-  // See README for provenance and how to refresh it.
+  // assets/boards.json (source "ppbench") holds all 653 real Tapa puzzles
+  // from the Pencil Puzzle Bench dataset's full_dataset.jsonl, decoded
+  // with the pzpr.js engine from
+  // https://github.com/approximatelabs/pencil-puzzle-bench — not guessed.
+  // It does NOT include a real solution grid (the dataset stores solutions
+  // as mouse-click sequences, not a grid).
   //
-  // `fetchBoards()` is the seam: swap the fetch() below for a real API
-  // once one exists, without touching the rest of the app.
+  // assets/boards-gridpuzzle.json (source "gridpuzzle") holds 180 real
+  // Tapa puzzles scraped from gridpuzzle.com by
+  // https://github.com/alexsantee/tapas_puzzle (MIT), WITH a real 0/1
+  // solution grid each. All 180 were checked against the actual Tapa
+  // rules (clue counts, no 2x2 block, single connected region) before
+  // being included here — see README. Because these have a real
+  // solution, the Solver view offers a "Ver gabarito" toggle for them.
+  //
+  // Both are snapshots taken once, not a live connection. See README for
+  // provenance and how to refresh either one.
+  //
+  // `fetchBoards()` is the seam: swap the fetch() calls below for a real
+  // API once one exists, without touching the rest of the app.
   // ---------------------------------------------------------------------
 
   var PORTE_LABEL = { pequeno: 'Pequeno', 'médio': 'Médio', grande: 'Grande', extragrande: 'Extragrande' };
   var COMPLEXIDADE_LABEL = { baixa: 'Baixa', 'média': 'Média', alta: 'Alta' };
+  var FONTE_LABEL = { ppbench: 'Pencil Puzzle Bench', gridpuzzle: 'GridPuzzle' };
+  var DIFFICULTY_TO_COMPLEXIDADE = { easy: 'baixa', medium: 'média', hard: 'alta' };
   var PAGE_SIZE = 30;
   // Above this many cells, a full-resolution thumbnail is both illegible
   // and expensive to render 30-at-a-time in the library grid, so the card
@@ -49,16 +62,18 @@
   // NOT the report's propagation/search triage (baixo/médio/alto/timeout)
   // — we don't have a solver running here to measure that. This is a
   // simple proxy (required-moves per cell, split into thirds across the
-  // loaded set) so the library can still be filtered by roughly how
-  // fiddly a puzzle is. Labelled "Complexidade" in the UI to not be
-  // confused with the report's metric.
-  function classifyComplexidade(boards) {
+  // PPBench set only) so the library can still be filtered by roughly
+  // how fiddly a puzzle is. Labelled "Complexidade" in the UI to not be
+  // confused with the report's metric, and flagged complexidadeReal:
+  // false so the UI can disclose it's estimated, not declared.
+  function classifyComplexidadePpbench(boards) {
     var ranked = boards.slice().sort(function (a, b) {
       return (a.numberRequiredMoves / a.area) - (b.numberRequiredMoves / b.area);
     });
     var third = Math.ceil(ranked.length / 3);
     ranked.forEach(function (b, i) {
       b.complexidade = i < third ? 'baixa' : (i < third * 2 ? 'média' : 'alta');
+      b.complexidadeReal = false;
     });
   }
 
@@ -69,22 +84,46 @@
     return { cell: cell, font: font };
   }
 
+  function addAnim(boards) {
+    boards.forEach(function (b) {
+      // Deterministic subset of unknown cells used only to animate the
+      // "solving" preview — not derived from any real solution data.
+      b.cells.forEach(function (c, ci) { c.anim = c.type === 'unknown' && ci % 3 === 1; });
+    });
+  }
+
   function fetchBoards() {
-    return fetch('assets/boards.json')
-      .then(function (r) {
-        if (!r.ok) { throw new Error('HTTP ' + r.status); }
-        return r.json();
-      })
-      .then(function (raw) {
-        raw.forEach(function (b, i) {
-          b.porte = classifyPorte(Math.max(b.width, b.height));
-          // Deterministic subset of unknown cells used only to animate the
-          // "solving" preview — not derived from any real solution data.
-          b.cells.forEach(function (c, ci) { c.anim = c.type === 'unknown' && ci % 3 === 1; });
-        });
-        classifyComplexidade(raw);
-        return raw;
+    var ppbench = fetch('assets/boards.json').then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status + ' on boards.json'); }
+      return r.json();
+    }).then(function (raw) {
+      raw.forEach(function (b) {
+        b.source = 'ppbench';
+        b.porte = classifyPorte(Math.max(b.width, b.height));
       });
+      addAnim(raw);
+      classifyComplexidadePpbench(raw);
+      return raw;
+    });
+
+    var gridpuzzle = fetch('assets/boards-gridpuzzle.json').then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status + ' on boards-gridpuzzle.json'); }
+      return r.json();
+    }).then(function (raw) {
+      raw.forEach(function (b) {
+        b.porte = classifyPorte(Math.max(b.width, b.height));
+        // Real difficulty declared by gridpuzzle.com, just relabelled to
+        // share the same filter as the PPBench proxy above.
+        b.complexidade = DIFFICULTY_TO_COMPLEXIDADE[b.difficulty];
+        b.complexidadeReal = true;
+      });
+      addAnim(raw);
+      return raw;
+    });
+
+    return Promise.all([ppbench, gridpuzzle]).then(function (results) {
+      return results[0].concat(results[1]);
+    });
   }
 
   function previewClass(type) {
@@ -100,12 +139,22 @@
     return 'cell cell-unknown';
   }
 
+  // Real gabarito, used only for boards that ship a real solution array.
+  function solutionClass(cell, solVal) {
+    if (cell.type === 'clue') { return 'cell cell-clue'; }
+    return solVal === 1 ? 'cell cell-black' : 'cell cell-unknown';
+  }
+
   function decorate(b) {
     var thumb = sizing(b.width, b.height, 128, 2, 4, 0.5, 6);
     var main = sizing(b.width, b.height, 320, 3, 10, 0.42, 9);
+    var hasSolution = Array.isArray(b.solution) && b.solution.length === b.width * b.height;
     return Object.assign({}, b, {
       porteLabel: PORTE_LABEL[b.porte],
       complexidadeLabel: COMPLEXIDADE_LABEL[b.complexidade],
+      complexidadeTitle: b.complexidadeReal ? 'Dificuldade declarada pela fonte (gridpuzzle.com)' : 'Estimada a partir do número de jogadas da solução — não é a métrica de triagem do relatório',
+      sourceLabel: FONTE_LABEL[b.source],
+      hasSolution: hasSolution,
       porteBadgeClass: 'badge badge-neutral',
       complexidadeBadgeClass: b.complexidade === 'alta' ? 'badge badge-warn' : 'badge badge-neutral',
       cellPxThumb: thumb.cell,
@@ -132,9 +181,11 @@
     query: '',
     filterPorte: 'todos',
     filterComplexidade: 'todos',
+    filterFonte: 'todos',
     page: 1,
     selectedBoardId: null,
     testName: '',
+    showSolution: false,
     running: false,
     done: false,
     solved: false,
@@ -161,12 +212,15 @@
     state.backtracks = 0;
     state.elapsed = 0;
     state.testName = '';
+    state.showSolution = false;
     render();
   }
 
   function setFilterPorte(v) { state.filterPorte = v; state.page = 1; render(); }
   function setFilterComplexidade(v) { state.filterComplexidade = v; state.page = 1; render(); }
+  function setFilterFonte(v) { state.filterFonte = v; state.page = 1; render(); }
   function goPage(p) { state.page = p; render(); var appEl = document.getElementById('app'); if (appEl) { appEl.scrollIntoView({ block: 'start' }); } }
+  function toggleSolution() { state.showSolution = !state.showSolution; render(); }
 
   function onStop() {
     if (intervalId) { clearInterval(intervalId); intervalId = null; }
@@ -183,6 +237,7 @@
     state.backtracks = 0;
     state.elapsed = 0;
     state.testName = '';
+    state.showSolution = false;
     render();
   }
 
@@ -197,6 +252,7 @@
     state.backtracks = 0;
     state.elapsed = 0;
     state.testName = name;
+    state.showSolution = false;
     render();
 
     var t0 = Date.now();
@@ -243,6 +299,7 @@
     var filteredBoards = decoratedBoards.filter(function (b) {
       if (s.filterPorte !== 'todos' && b.porte !== s.filterPorte) { return false; }
       if (s.filterComplexidade !== 'todos' && b.complexidade !== s.filterComplexidade) { return false; }
+      if (s.filterFonte !== 'todos' && b.source !== s.filterFonte) { return false; }
       if (q && b.id.toLowerCase().indexOf(q) === -1 && b.sourceName.toLowerCase().indexOf(q) === -1) { return false; }
       return true;
     });
@@ -259,13 +316,17 @@
     var complexidadeChips = ['todos', 'baixa', 'média', 'alta'].map(function (key) {
       return { key: key, label: key === 'todos' ? 'Todos' : COMPLEXIDADE_LABEL[key], active: s.filterComplexidade === key };
     });
+    var fonteChips = ['todos', 'ppbench', 'gridpuzzle'].map(function (key) {
+      return { key: key, label: key === 'todos' ? 'Todos' : FONTE_LABEL[key], active: s.filterFonte === key };
+    });
 
     var rawSelected = s.boards.filter(function (b) { return b.id === s.selectedBoardId; })[0] || null;
     var selectedBoard = rawSelected ? decorate(rawSelected) : null;
+    var showingSolution = !!(selectedBoard && selectedBoard.hasSolution && s.showSolution);
     var selectedCells = rawSelected ? rawSelected.cells.map(function (c, i) {
       var multi = c.type === 'clue' && c.label.indexOf(' ') !== -1;
       return {
-        cls: liveClass(c, s.running, s.done, s.solved),
+        cls: showingSolution ? solutionClass(c, rawSelected.solution[i]) : liveClass(c, s.running, s.done, s.solved),
         label: c.type === 'clue' ? c.label : '',
         animDelay: ((i * 0.13) % 1.1).toFixed(2),
         px: selectedBoard.cellPxMain,
@@ -306,8 +367,8 @@
       filteredBoards: filteredBoards, noResults: !s.loading && !s.loadError && filteredBoards.length === 0,
       pageBoards: pageBoards, page: page, totalPages: totalPages, hasPrevPage: page > 1, hasNextPage: page < totalPages,
       pageStart: pageStart, pageEnd: pageEnd, resultCount: filteredBoards.length,
-      porteChips: porteChips, complexidadeChips: complexidadeChips,
-      hasSelectedBoard: !!selectedBoard, selectedBoard: selectedBoard, selectedCells: selectedCells,
+      porteChips: porteChips, complexidadeChips: complexidadeChips, fonteChips: fonteChips,
+      hasSelectedBoard: !!selectedBoard, selectedBoard: selectedBoard, selectedCells: selectedCells, showingSolution: showingSolution,
       canStart: canStart, statusClass: statusClass, statusLabel: statusLabel, dotClass: dotClass,
       nodesDisplay: nodesDisplay, backtracksDisplay: backtracksDisplay, elapsedDisplay: elapsedDisplay,
       hasHistory: totalTests > 0, totalTests: totalTests, solveRateDisplay: solveRateDisplay,
@@ -370,7 +431,9 @@
             '</div>' +
             '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
               '<span class="' + board.porteBadgeClass + '">' + board.porteLabel + '</span>' +
-              '<span class="' + board.complexidadeBadgeClass + '">' + board.complexidadeLabel + '</span>' +
+              '<span class="' + board.complexidadeBadgeClass + '" title="' + escapeHtml(board.complexidadeTitle) + '">' + board.complexidadeLabel + (board.complexidadeReal ? '' : '&nbsp;*') + '</span>' +
+              '<span class="badge badge-neutral">' + board.sourceLabel + '</span>' +
+              (board.hasSolution ? '<span class="badge badge-good">Gabarito</span>' : '') +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -409,16 +472,17 @@
     return (
       '<div class="container view-enter" style="padding:48px 40px 100px;">' +
         '<div style="max-width:640px;margin-bottom:24px;">' +
-          '<div class="pill" style="margin-bottom:14px;">Pencil Puzzle Bench</div>' +
+          '<div class="pill" style="margin-bottom:14px;">Pencil Puzzle Bench &amp; GridPuzzle</div>' +
           '<h1 style="font-size:32px;">Biblioteca de tabuleiros</h1>' +
           '<p style="margin-top:10px;font-size:15px;color:var(--text-secondary);line-height:1.6;">Escolha um tabuleiro Tapa para testar o seu método de solução.</p>' +
         '</div>' +
         '<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:12px;margin-bottom:28px;background:#eef4fb;border-color:rgba(42,120,214,0.20);">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--series-1)" stroke-width="1.7" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M12 8v0.5M12 11v5"/></svg>' +
-          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Os 653 tabuleiros abaixo são reais</strong> &mdash; todos os Tapa do dataset público Pencil Puzzle Bench, com pistas e dimensões extraídas do arquivo oficial &mdash; mas a execução em si ainda é simulada, sem solver conectado.</p>' +
+          '<p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">Este painel é agnóstico ao método de solução: conecte o seu solver, escolha um tabuleiro, dê um nome ao teste e acompanhe a execução e as métricas aqui. <strong>Todos os 833 tabuleiros abaixo são reais</strong> &mdash; 653 do dataset Pencil Puzzle Bench e 180 do GridPuzzle (esses com gabarito real, veja o selo "Gabarito") &mdash; mas a execução em si ainda é simulada, sem solver conectado. Complexidade marcada com <strong>*</strong> é estimada, não declarada pela fonte.</p>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px;">' +
           '<input class="input" style="max-width:260px;" type="text" placeholder="Buscar por ID ou autor" value="' + escapeHtml(state.query) + '" data-bind="query" />' +
+          '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Fonte:</span>' + chips(vm.fonteChips, 'set-fonte') + '</div>' +
           '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Porte:</span>' + chips(vm.porteChips, 'set-porte') + '</div>' +
           '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;"><span style="font-size:12px;color:var(--text-muted);margin-right:2px;">Complexidade:</span>' + chips(vm.complexidadeChips, 'set-complexidade') + '</div>' +
         '</div>' +
@@ -441,7 +505,13 @@
     }
 
     var sb = vm.selectedBoard;
-    var sweepDiv = state.running ? '<div style="position:absolute;inset:-40%;background:linear-gradient(120deg, transparent 35%, rgba(42,120,214,0.18) 50%, transparent 65%);animation:sweep 3.2s linear infinite;pointer-events:none;"></div>' : '';
+    var sweepDiv = (state.running && !vm.showingSolution) ? '<div style="position:absolute;inset:-40%;background:linear-gradient(120deg, transparent 35%, rgba(42,120,214,0.18) 50%, transparent 65%);animation:sweep 3.2s linear infinite;pointer-events:none;"></div>' : '';
+    var solutionToggle = sb.hasSolution
+      ? '<button class="btn btn-ghost" style="margin-top:10px;width:100%;justify-content:center;"' + (state.running ? ' disabled' : '') + ' data-action="toggle-solution">' + (vm.showingSolution ? 'Ocultar gabarito' : 'Ver gabarito real &#128065;') + '</button>'
+      : '<p style="margin-top:10px;font-size:12px;color:var(--text-muted);">Este tabuleiro não tem gabarito real disponível (fonte: ' + escapeHtml(sb.sourceLabel) + ').</p>';
+    var originalLink = (sb.puzzlinkUrl && /^https?:\/\//i.test(sb.puzzlinkUrl))
+      ? '<div style="font-size:12.5px;margin-bottom:12px;"><a href="' + escapeHtml(sb.puzzlinkUrl) + '" target="_blank" rel="noopener">Abrir tabuleiro original &#8599;</a></div>'
+      : '';
 
     var actions;
     if (vm.canStart) {
@@ -461,7 +531,9 @@
           '<div class="card" style="padding:22px;">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">' +
               '<span style="font-size:13px;color:var(--text-secondary);font-weight:500;">Pré-visualização</span>' +
-              '<span class="' + vm.statusClass + '"><span class="' + vm.dotClass + '"></span>' + vm.statusLabel + '</span>' +
+              (vm.showingSolution
+                ? '<span class="badge badge-good">Gabarito real</span>'
+                : '<span class="' + vm.statusClass + '"><span class="' + vm.dotClass + '"></span>' + vm.statusLabel + '</span>') +
             '</div>' +
             '<div style="background:#f6f4ec;border-radius:12px;padding:16px;position:relative;overflow:auto;max-height:440px;">' +
               sweepDiv +
@@ -469,7 +541,7 @@
             '</div>' +
             '<div style="display:flex;align-items:center;gap:16px;margin-top:14px;font-size:11.5px;color:var(--text-muted);">' +
               '<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#f7f6f0;border:1px solid #ded9c9;border-radius:2px;"></span>desconhecido</span>' +
-              '<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#14130f;border-radius:2px;"></span>preto</span>' +
+              '<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#14130f;border-radius:2px;"></span>preto' + (vm.showingSolution ? ' (real)' : '') + '</span>' +
               '<span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:#fff;border:1px solid #14130f;border-radius:2px;"></span>pista</span>' +
             '</div>' +
           '</div>' +
@@ -477,11 +549,13 @@
             '<div class="card" style="padding:22px;">' +
               '<div style="font-family:var(--font-mono);font-weight:600;font-size:14.5px;margin-bottom:12px;overflow-wrap:anywhere;">' + escapeHtml(sb.id) + '</div>' +
               '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">' + sb.width + '&times;' + sb.height + ' &middot; por <a href="' + escapeHtml(safeHref(sb.sourceUrl)) + '" target="_blank" rel="noopener">' + escapeHtml(sb.sourceName) + '</a></div>' +
-              '<div style="font-size:12.5px;margin-bottom:12px;"><a href="' + escapeHtml(safeHref(sb.puzzlinkUrl)) + '" target="_blank" rel="noopener">Abrir tabuleiro original &#8599;</a></div>' +
+              originalLink +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                 '<span class="' + sb.porteBadgeClass + '">' + sb.porteLabel + '</span>' +
-                '<span class="' + sb.complexidadeBadgeClass + '">' + sb.complexidadeLabel + '</span>' +
+                '<span class="' + sb.complexidadeBadgeClass + '" title="' + escapeHtml(sb.complexidadeTitle) + '">' + sb.complexidadeLabel + (sb.complexidadeReal ? '' : '&nbsp;*') + '</span>' +
+                '<span class="badge badge-neutral">' + sb.sourceLabel + '</span>' +
               '</div>' +
+              solutionToggle +
             '</div>' +
             '<div class="card" style="padding:22px;">' +
               '<label style="font-size:12.5px;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:10px;">Nome do teste</label>' +
@@ -535,7 +609,7 @@
         '<div style="max-width:640px;margin-bottom:28px;">' +
           '<div class="pill" style="margin-bottom:14px;">Resultados</div>' +
           '<h1 style="font-size:32px;">Testes executados</h1>' +
-          '<p style="margin-top:10px;font-size:15px;color:var(--text-secondary);line-height:1.6;">Cada linha é uma execução nomeada, de qualquer método conectado a este front, num tabuleiro do Pencil Puzzle Bench.</p>' +
+          '<p style="margin-top:10px;font-size:15px;color:var(--text-secondary);line-height:1.6;">Cada linha é uma execução nomeada, de qualquer método conectado a este front, num tabuleiro da biblioteca.</p>' +
         '</div>' +
         body +
       '</div>'
@@ -546,7 +620,7 @@
     return (
       '<div style="border-top:1px solid var(--border);margin-top:20px;">' +
         '<div class="container" style="padding:28px 40px;display:flex;align-items:center;justify-content:space-between;">' +
-          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; 653 tabuleiros reais do Pencil Puzzle Bench</span>' +
+          '<span style="font-size:12.5px;color:var(--text-muted);">TapaEvolve &middot; front agnóstico ao método &middot; 833 tabuleiros reais (Pencil Puzzle Bench + GridPuzzle)</span>' +
           '<span style="font-size:12.5px;color:var(--text-muted);">Conecte seu solver e acompanhe os testes aqui</span>' +
         '</div>' +
       '</div>'
@@ -588,10 +662,12 @@
     else if (action === 'select-board') { selectBoard(el.getAttribute('data-id')); }
     else if (action === 'set-porte') { setFilterPorte(el.getAttribute('data-value')); }
     else if (action === 'set-complexidade') { setFilterComplexidade(el.getAttribute('data-value')); }
+    else if (action === 'set-fonte') { setFilterFonte(el.getAttribute('data-value')); }
     else if (action === 'page') { goPage(parseInt(el.getAttribute('data-value'), 10)); }
     else if (action === 'start') { onStart(); }
     else if (action === 'stop') { onStop(); }
     else if (action === 'reset') { onReset(); }
+    else if (action === 'toggle-solution') { toggleSolution(); }
   });
 
   app.addEventListener('input', function (e) {

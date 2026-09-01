@@ -48,16 +48,17 @@ O terminal fica "preso" rodando o servidor — é esperado, deixa essa janela ab
 ## Estrutura
 
 ```text
-index.html            página única
-assets/styles.css     tokens de design e todos os componentes visuais
-assets/app.js         estado da aplicação, render (innerHTML) e lógica de interação
-assets/boards.json    653 tabuleiros Tapa reais — todos os do dataset (ver proveniência abaixo)
+index.html                    página única
+assets/styles.css             tokens de design e todos os componentes visuais
+assets/app.js                 estado da aplicação, render (innerHTML) e lógica de interação
+assets/boards.json            653 tabuleiros Tapa reais do Pencil Puzzle Bench (sem gabarito)
+assets/boards-gridpuzzle.json 180 tabuleiros Tapa reais do GridPuzzle, cada um COM gabarito real
 ```
 
 ## O que já funciona
 
-- **Biblioteca** — 653 tabuleiros, paginados (30 por página), com busca por ID/autor e filtros por porte (pequeno/médio/grande/extragrande, mesmos cortes do relatório do experimento) e por complexidade. Tabuleiros muito grandes (dimensão alta o bastante pra virar milhares de células) mostram uma miniatura simplificada na Biblioteca em vez da grade real, só por questão de legibilidade e desempenho — a tela de Executar sempre mostra a grade real e completa, com rolagem se não couber.
-- **Executar** — seleciona um tabuleiro, dá nome ao teste, inicia e acompanha nós/backtracks/tempo subindo ao vivo (simulado) até "Resolvido" ou "Timeout".
+- **Biblioteca** — 833 tabuleiros ao todo (653 + 180), paginados (30 por página), com busca por ID/autor e filtros por **fonte** (Pencil Puzzle Bench / GridPuzzle), **porte** (pequeno/médio/grande/extragrande, mesmos cortes do relatório do experimento) e **complexidade**. Tabuleiros muito grandes (dimensão alta o bastante pra virar milhares de células) mostram uma miniatura simplificada na Biblioteca em vez da grade real, só por questão de legibilidade e desempenho — a tela de Executar sempre mostra a grade real e completa, com rolagem se não couber.
+- **Executar** — seleciona um tabuleiro, dá nome ao teste, inicia e acompanha nós/backtracks/tempo subindo ao vivo (simulado) até "Resolvido" ou "Timeout". Para os 180 tabuleiros do GridPuzzle, tem também um botão **"Ver gabarito real"** que mostra a solução verdadeira (preto/branco) por cima da mesma grade — ver seção própria abaixo.
 - **Resultados** — cada execução nomeada vira uma linha comparável, com métricas agregadas no topo.
 
 ## Os tabuleiros são reais
@@ -75,10 +76,28 @@ Cada tabuleiro é descrito nesse dataset por uma `puzzlink_url` no formato compa
 - **A célula preta/resolvida não é real** — o dataset guarda a solução como uma sequência de cliques do mouse (`solution_enc`), não como um grid pronto; decodificar isso exigiria reproduzir os cliques no motor pzpr.js, o que não foi feito aqui. A animação "resolvendo" continua sendo simulada visualmente (um subconjunto fixo de células desconhecidas pulsando), só as pistas e a moldura do tabuleiro são reais.
 - Isto é um **retrato estático**, tirado uma vez, não uma conexão ao vivo com o HuggingFace ou o GitHub. Atualizar exigiria repetir o processo acima (baixar o dataset de novo, rodar a extração de novo).
 
+## GridPuzzle: 180 tabuleiros com gabarito real
+
+`assets/boards-gridpuzzle.json` traz **180 tabuleiros Tapa reais com gabarito real** (grade preto/branco de verdade, não pistas nem contagem de jogadas) — vindos do repositório [`alexsantee/tapas_puzzle`](https://github.com/alexsantee/tapas_puzzle) (MIT), pasta `boards/gridpuzzle/`, que por sua vez raspou o site [gridpuzzle.com](https://gridpuzzle.com/tapa/) — 10 tabuleiros para cada combinação de dificuldade (fácil/médio/difícil) × tamanho (6, 7, 8, 9, 10, 12), 18 combinações × 10 = 180.
+
+**Avaliação feita antes de usar os dados:** não bastava confiar que os gabaritos estavam certos — escrevi um verificador independente das regras do Tapa (nenhuma pista fica preta, nenhum bloco 2×2 totalmente preto, todas as células pretas formam uma única região conectada, e a contagem de sequências pretas ao redor de cada pista bate com os números da pista) e rodei contra os 180 pares tabuleiro+gabarito. Na primeira rodada, 63 dos 180 "falharam" — mas investigando percebi que o bug era do **meu verificador**, não dos dados: uma pista "0" sozinha significa "nenhum vizinho preto", e meu código comparava isso com "uma sequência de comprimento 0" em vez de "nenhuma sequência", o que nunca bate. Corrigido esse ponto de comparação, **os 180 tabuleiros passaram 100% nas quatro regras** — os gabaritos são válidos.
+
+**Como os dados foram estruturados:** cada tabuleiro no repositório de origem já vem como dois arquivos texto simples (`<id>.txt` com as pistas em CSV, `<id>_sol.txt` com a grade de solução em 0/1) — sem nenhum formato compacto pra decifrar, ao contrário do Pencil Puzzle Bench. Só precisei fazer o parsing direto pra o formato usado neste projeto.
+
+**O que isso significa na prática:**
+- Pistas, dimensões **e a solução preto/branco**: todos reais e verificados contra as regras do Tapa, para os 180.
+- Dificuldade (fácil/médio/difícil): **real**, declarada pelo próprio gridpuzzle.com — ao contrário da "Complexidade" do Pencil Puzzle Bench (que é estimada). Na Biblioteca, os dois aparecem sob o mesmo filtro "Complexidade" (fácil→Baixa, médio→Média, difícil→Alta) para não duplicar a interface; um asterisco (*) ao lado do rótulo, com uma dica ao passar o mouse, indica quando o valor é estimado (Pencil Puzzle Bench) em vez de declarado pela fonte (GridPuzzle).
+- Todos os tabuleiros são quadrados (largura = altura), então nenhum cai na categoria "extragrande" (máximo é 12×12).
+- É um **retrato estático**: os dados vêm de um clone do repositório GitHub feito uma vez; atualizar exigiria clonar de novo e reprocessar.
+
+## Ver o gabarito no frontend
+
+Na tela **Executar**, tabuleiros que têm solução real (hoje, só os do GridPuzzle) mostram um botão **"Ver gabarito real"** abaixo dos badges do tabuleiro. Clicar nele substitui a pré-visualização (que normalmente mostra a animação simulada de "resolvendo") pela grade real de preto/branco daquele tabuleiro específico, com um selo "Gabarito real" no lugar do status. Clicar em "Ocultar gabarito" volta pra visualização normal. Tabuleiros sem solução real (os do Pencil Puzzle Bench) mostram uma mensagem explicando por quê, no lugar do botão.
+
 ## O que ainda é simulado / não está conectado
 
-- **A execução do solver é simulada** — não existe conexão com nenhum método/algoritmo real. Os números de nós/backtracks/tempo são gerados no navegador só para dar a sensação de execução ao vivo.
-- **A célula preta ao final ("Resolvido") não reflete a solução real** do tabuleiro, como explicado acima.
+- **A execução do solver é simulada** — não existe conexão com nenhum método/algoritmo real, para nenhuma das duas fontes. Os números de nós/backtracks/tempo são gerados no navegador só para dar a sensação de execução ao vivo.
+- **A animação "resolvendo" (rodando um teste) não reflete a solução real**, mesmo nos tabuleiros do GridPuzzle que têm gabarito — ela é sempre a mesma simulação genérica. A solução real só aparece explicitamente quando você clica em "Ver gabarito real", como uma visualização separada.
 
 ## Como conectar de verdade
 
@@ -86,7 +105,7 @@ Dois pontos de extensão isolados em `assets/app.js`, para os dois pedaços que 
 
 ### 1. Trazer mais/outros tabuleiros — `fetchBoards()`
 
-Hoje faz `fetch('assets/boards.json')`. Para atualizar os 653 ou trazer outros tipos de tabuleiro, repita o processo de extração descrito acima contra um `full_dataset.jsonl` mais novo, ou troque por uma API de verdade.
+Hoje faz `fetch('assets/boards.json')` e `fetch('assets/boards-gridpuzzle.json')` em paralelo e junta os dois num catálogo só (cada tabuleiro carrega um campo `source: 'ppbench'|'gridpuzzle'`, usado pelo filtro "Fonte" e pra decidir se mostra o botão de gabarito). Pra atualizar qualquer um dos dois ou trazer mais fontes, é só gerar um JSON no mesmo formato (`id, width, height, sourceName, sourceUrl, cells: [{type, label}]`, mais opcionalmente `solution: [0/1...]` se tiver gabarito real) e somar ao `Promise.all` dentro de `fetchBoards()`, ou trocar por uma API de verdade.
 
 ### 2. Conectar seu solver de verdade — `onStart()`
 
